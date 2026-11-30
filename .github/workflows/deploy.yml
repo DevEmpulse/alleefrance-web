@@ -5,10 +5,11 @@ on:
     branches:
       - main
   # Publishes scheduled blog articles (lib/blog-posts.ts): the daily run only builds and deploys
-  # when an article in content/blog is dated today. 05:00 UTC is 06:00 or 07:00 in Paris.
+  # when an article in content/blog is dated today. 00:30 UTC is 01:30 or 02:30 in Paris: GitHub
+  # often starts scheduled runs hours late, and the early slot keeps publication in the morning.
   # Scheduled runs use the default branch.
   schedule:
-    - cron: "0 5 * * *"
+    - cron: "30 0 * * *"
   workflow_dispatch:
 
 # Never run two deploys against the server at the same time.
