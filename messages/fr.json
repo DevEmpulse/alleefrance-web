@@ -3781,7 +3781,8 @@
       "whatsappButton": "Confirmer l'horaire sur WhatsApp",
       "whatsappLocked": "Disponible après l'ouverture de PayPal.",
       "whatsappHint": "Joignez le reçu PayPal dans le chat et nous fixerons le jour et l'heure.",
-      "fullNameRequired": "Indiquez votre nom et votre prénom"
+      "fullNameRequired": "Indiquez votre nom et votre prénom",
+      "payMissingFields": "Veuillez compléter les champs indiqués ci-dessus avant de payer avec PayPal."
     },
     "whatsappMessage": "Bonjour Jio, je viens de payer la {consultation} ({amount} €) par PayPal.\n\nNom et prénom : {name}\nPays : {country}\nMa situation : {summary}\n\nJe joins le reçu de paiement. Quel jour et quelle heure vous conviennent ?",
     "details": {

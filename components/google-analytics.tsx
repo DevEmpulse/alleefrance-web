@@ -54,7 +54,7 @@ export function GoogleAnalytics() {
     const handleClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement | null;
       const anchor = target?.closest("a");
-      if (!anchor) return;
+      if (!anchor || anchor.hasAttribute("data-ga-ignore")) return;
 
       const resolvedHref = anchor.href || anchor.getAttribute("href") || "";
       if (!resolvedHref) return;
@@ -81,8 +81,8 @@ export function GoogleAnalytics() {
         return;
       }
 
-      // 2. PayPal payment click in /agenda/confirmar
-      if (resolvedHref.includes("paypal.com/paypalme/")) {
+      // 2. PayPal payment click fallback (BookingConfirm handles its own validated paypal_click)
+      if (resolvedHref.includes("paypal.me/") || resolvedHref.includes("paypal.com/paypalme/")) {
         const servicio = new URLSearchParams(window.location.search).get("servicio") ?? "unknown";
         trackEvent("paypal_click", {
           source_page: sourcePage,
