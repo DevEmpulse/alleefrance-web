@@ -7,13 +7,14 @@ import { useLocale, useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Check, Receipt } from "lucide-react";
+import { AlertCircle, Check, Receipt } from "lucide-react";
 import { SiPaypal, SiWhatsapp } from "react-icons/si";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { buildWhatsAppLink } from "@/lib/utils";
 import { BOOKING_PATH, buildPayPalLink, findConsultation } from "@/data/consultations";
+import { trackEvent } from "@/components/google-analytics";
 
 /** Survives the reload a phone may do when the visitor comes back from the PayPal tab. */
 const STORAGE_KEY = "alleefrance-booking";
@@ -28,6 +29,12 @@ const formSchema = z.object({
 type BookingForm = z.infer<typeof formSchema>;
 
 type StoredBooking = BookingForm & { paidConsultationId?: string };
+
+const FIELD_ELEMENT_IDS: Record<keyof BookingForm, string> = {
+  name: "booking-name",
+  country: "booking-country",
+  summary: "booking-summary",
+};
 
 function readStoredBooking(): Partial<StoredBooking> {
   try {
@@ -54,6 +61,7 @@ export function BookingConfirm() {
   const consultation = findConsultation(searchParams.get("servicio"));
 
   const [payPalOpened, setPayPalOpened] = useState(false);
+  const [attemptedPayWithErrors, setAttemptedPayWithErrors] = useState(false);
 
   const {
     register,
@@ -87,6 +95,7 @@ export function BookingConfirm() {
       summary: stored.summary ?? "",
     });
     setPayPalOpened(stored.paidConsultationId === consultationId);
+    setAttemptedPayWithErrors(false);
   }, [consultationId, reset]);
 
   const values = watch();
@@ -101,6 +110,8 @@ export function BookingConfirm() {
 
   if (!consultation) return null;
 
+  const isFormValid = formSchema.safeParse(values).success;
+  const showPayBlockedNotice = attemptedPayWithErrors && !isFormValid;
   const payPalLink = buildPayPalLink(consultation.priceEur);
   const whatsAppLink = buildWhatsAppLink(
     t("whatsappMessage", {
@@ -115,12 +126,62 @@ export function BookingConfirm() {
   // Validation runs synchronously so the new tab opens inside the click; an async
   // handler would make the browser treat it as a popup and block it.
   const handlePayPalClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    if (!formSchema.safeParse(getValues()).success) {
+    const parsed = formSchema.safeParse(getValues());
+    if (!parsed.success) {
       event.preventDefault();
       void trigger();
+      setAttemptedPayWithErrors(true);
+
+      const missingFields = Array.from(
+        new Set(
+          parsed.error.issues
+            .map((issue) => issue.path[0])
+            .filter(
+              (field): field is keyof BookingForm =>
+                field === "name" || field === "country" || field === "summary",
+            ),
+        ),
+      );
+
+      trackEvent("paypal_click_blocked", {
+        source_page: window.location.pathname,
+        consultation_id: consultation.id,
+        amount_eur: consultation.priceEur,
+        missing_fields: missingFields.join(","),
+      });
+
+      const firstMissingField = missingFields[0];
+      if (firstMissingField) {
+        const targetInput = document.getElementById(FIELD_ELEMENT_IDS[firstMissingField]);
+        if (targetInput) {
+          targetInput.scrollIntoView({ behavior: "smooth", block: "center" });
+          targetInput.focus({ preventScroll: true });
+        }
+      }
       return;
     }
+
+    setAttemptedPayWithErrors(false);
     setPayPalOpened(true);
+    trackEvent("paypal_click", {
+      source_page: window.location.pathname,
+      consultation_id: consultation.id,
+      amount_eur: consultation.priceEur,
+      button_text: t("confirm.payButton", { amount: consultation.priceEur }),
+      link_url: payPalLink,
+      is_retry: false,
+    });
+  };
+
+  const handlePayPalRetryClick = () => {
+    trackEvent("paypal_click", {
+      source_page: window.location.pathname,
+      consultation_id: consultation.id,
+      amount_eur: consultation.priceEur,
+      button_text: t("confirm.payAgain"),
+      link_url: payPalLink,
+      is_retry: true,
+    });
   };
 
   const fieldError = (field: keyof BookingForm) =>
@@ -139,6 +200,7 @@ export function BookingConfirm() {
           </p>
           <Link
             href={`/${locale}${BOOKING_PATH}/`}
+            data-ga-ignore="true"
             className="text-sm font-semibold underline-offset-2 hover:underline"
             style={{ color: "#0055A4" }}
           >
@@ -195,6 +257,8 @@ export function BookingConfirm() {
               href={payPalLink}
               target="_blank"
               rel="noopener noreferrer"
+              data-ga-ignore="true"
+              onClick={handlePayPalRetryClick}
               className="text-sm font-semibold underline-offset-2 hover:underline"
               style={{ color: "#0055A4" }}
             >
@@ -203,10 +267,20 @@ export function BookingConfirm() {
           </>
         ) : (
           <>
+            {showPayBlockedNotice && (
+              <p
+                role="alert"
+                className="flex items-center gap-2 rounded-lg border border-red-300 bg-red-50 px-3.5 py-2.5 text-sm font-medium text-red-800"
+              >
+                <AlertCircle className="h-4 w-4 shrink-0 text-red-700" aria-hidden />
+                {t("confirm.payMissingFields")}
+              </p>
+            )}
             <a
               href={payPalLink}
               target="_blank"
               rel="noopener noreferrer"
+              data-ga-ignore="true"
               onClick={handlePayPalClick}
               className="flex items-center justify-center gap-2 rounded-lg px-5 py-3.5 font-bold transition-opacity hover:opacity-90"
               style={{ backgroundColor: "#FFC439", color: "#003087" }}
