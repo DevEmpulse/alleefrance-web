@@ -191,7 +191,7 @@ export function Navbar() {
               variant="outline"
               // Hover inverts the colors (filled background, contrasting icon) instead of the outline
               // variant's light accent, which left a white icon on a white button.
-              className={`font-bold bg-transparent border-2 transition-all duration-300 hover:scale-105 active:scale-95 group ${
+              className={`h-10 rounded-full px-3 ${locale === "fr" ? "2xl:px-4" : "min-[1440px]:px-4"} font-bold bg-transparent border-2 transition-all duration-300 hover:scale-105 active:scale-95 group ${
                 isScrolled
                   ? "border-[#002654] text-[#002654] hover:bg-[#002654] hover:text-white"
                   : "border-white text-white hover:bg-white hover:text-[#002654]"
@@ -203,15 +203,21 @@ export function Navbar() {
                 rel="noopener noreferrer"
                 aria-label={t("quoteInsurance")}
                 title={t("quoteInsurance")}
-                className="flex items-center"
+                className="flex items-center gap-2"
               >
-                {/* Icon only, so the logo and the booking button keep their room. */}
-                <HiShieldCheck className="w-5 h-5 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
+                {/* Icon only until the bar has room for the label: 1440px in es/en, 1536px in fr,
+                    whose nav and booking labels are longer (measured in the browser). */}
+                <HiShieldCheck className="w-5 h-5 shrink-0 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
+                <span
+                  className={`hidden whitespace-nowrap ${locale === "fr" ? "2xl:inline" : "min-[1440px]:inline"}`}
+                >
+                  {t("quoteInsurance")}
+                </span>
               </a>
             </Button>
             <Button
               asChild
-              className="font-bold text-white transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-red-500/50 active:scale-95"
+              className="h-10 rounded-full px-5 font-bold text-white whitespace-nowrap transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-red-500/50 active:scale-95"
               style={{ backgroundColor: "#DC1F2E" }}
             >
               <Link href={`/${locale}${BOOKING_PATH}/`}>{tBooking("cta")}</Link>
