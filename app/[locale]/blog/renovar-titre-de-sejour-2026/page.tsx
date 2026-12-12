@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import { Navbar } from "@/components/navbar";
 import { BlogCTASections } from "@/components/blog/blog-cta";
+import { BlogInlineBookingCTA } from "@/components/blog/blog-inline-booking-cta";
 import { Footer } from "@/components/footer";
 import { ArticleByline } from "@/components/blog/article-byline";
 import { ArticleSchemas } from "@/lib/schema-server";
@@ -199,6 +200,11 @@ export default async function RenovarTitreSejourPage({ params }: { params: Promi
                 ))}
               </ul>
             </div>
+          </AnimateOnScroll>
+
+          {/* Mid-article booking CTA */}
+          <AnimateOnScroll direction="up" delay={0.05}>
+            <BlogInlineBookingCTA locale={locale} variant="titre-de-sejour" />
           </AnimateOnScroll>
 
           {/* Attestation */}

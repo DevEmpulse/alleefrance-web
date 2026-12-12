@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import { Navbar } from "@/components/navbar";
 import { BlogCTASections } from "@/components/blog/blog-cta";
+import { BlogInlineBookingCTA } from "@/components/blog/blog-inline-booking-cta";
 import { Footer } from "@/components/footer";
 import { ArticleByline } from "@/components/blog/article-byline";
 import { ArticleSchemas } from "@/lib/schema-server";
@@ -196,6 +197,11 @@ export default async function TitreSejourPage({ params }: { params: Promise<{ lo
               </a>
               <p className="text-sm text-gray-500">{t("anef.note")}</p>
             </div>
+          </AnimateOnScroll>
+
+          {/* Mid-article booking CTA */}
+          <AnimateOnScroll direction="up" delay={0.05}>
+            <BlogInlineBookingCTA locale={p.locale} variant="titre-de-sejour" />
           </AnimateOnScroll>
 
           {/* Documentación */}

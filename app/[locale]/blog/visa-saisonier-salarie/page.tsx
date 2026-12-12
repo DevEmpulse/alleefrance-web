@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import { Navbar } from "@/components/navbar";
 import { BlogCTASections } from "@/components/blog/blog-cta";
+import { BlogInlineBookingCTA } from "@/components/blog/blog-inline-booking-cta";
 import { Footer } from "@/components/footer";
 import { ArticleByline } from "@/components/blog/article-byline";
 import { ArticleSchemas } from "@/lib/schema-server";
@@ -143,6 +144,8 @@ export default async function VisasaisonnierSalariePage({ params }: { params: Pr
               ))}
             </div>
           </div>
+
+          <BlogInlineBookingCTA locale={p.locale} variant="work-visas" />
 
           <div className="space-y-6">
             <h3 className="text-2xl font-semibold" style={{ color: "#002654" }}>
