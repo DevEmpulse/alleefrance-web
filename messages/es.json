@@ -94,7 +94,7 @@
       "visa-salarie": {
         "title": "Visa Salarié",
         "description": "Gestión completa para tu visa de trabajo y preparación del expediente.",
-        "alt": "Servicio de Visa Salarié Francia - Contrato de trabajo CDI y CDD para extranjeros"
+        "alt": "Servicio de Visa Salarié Francia - Contrato de trabajo CDI para extranjeros"
       },
       "working-holiday": {
         "title": "Working Holiday",
@@ -931,13 +931,13 @@
         "CV académico actualizado + proyecto de estudios",
         "Seguro médico de viaje (luego activarás la sécurité sociale)",
         "Justificante de alojamiento mínimo por 3 meses",
-        "Medios económicos: 7.380 € al año como referencia"
+        "Medios económicos: 10.530 € al año como referencia (877,50 € por mes)"
       ],
       "fundingTitle": "Opciones de financiamiento aceptadas",
       "funding": [
         {
           "label": "Cuenta propia",
-          "note": "Extractos bancarios con saldo ≥ 615 € por mes de estadía"
+          "note": "Extractos bancarios con saldo ≥ 877,50 € por mes de estadía"
         },
         {
           "label": "Sponsor familiar",
@@ -1308,7 +1308,7 @@
       },
       "section1": {
         "title": "¿Qué cubre la visa saisonnier / Salarié?",
-        "p1": "La visa Saisonnier y la visa Salarié son los permisos oficiales que autorizan a ciudadanos no europeos a trabajar legalmente en Francia con un contrato previo. La empresa francesa inicia el expediente y solicita la autorización de trabajo ante la DREETS mediante la plataforma ANEF (entre 3 y 6 meses por año para Saisonnier, o contrato CDD/CDI para Salarié).",
+        "p1": "La visa Saisonnier y la visa Salarié son los permisos oficiales que autorizan a ciudadanos no europeos a trabajar legalmente en Francia con un contrato previo. La empresa francesa inicia el expediente y solicita la autorización de trabajo ante la DREETS mediante la plataforma ANEF (entre 3 y 6 meses por año para Saisonnier, o contrato CDI para Salarié; con un CDD corresponde el permiso travailleur temporaire).",
         "p2": "No necesitás demostrar francés perfecto, pero sí entender las tareas básicas. Contar con experiencia relacionada, cursos cortos o referencias laborales ayuda a que Recursos Humanos confíe en tu perfil y acelere el trámite."
       },
       "reqsTitle": "Requisitos imprescindibles",
@@ -1464,7 +1464,7 @@
         {
           "name": "Salarié",
           "icon": "💼",
-          "description": "Para personas que trabajan con contrato CDI o CDD de larga duración. Es renovable anualmente y abre el camino hacia la residencia de larga duración (10 años) después de 5 años continuos en Francia.",
+          "description": "Para personas que trabajan con contrato CDI. Con un CDD corresponde la tarjeta \"travailleur temporaire\". La tarjeta salarié es renovable anualmente y abre el camino hacia la residencia de larga duración (10 años) después de 5 años continuos en Francia.",
           "duration": "1 año renovable",
           "canWork": true
         },
@@ -2544,7 +2544,7 @@
       },
       {
         "question": "¿Cuánto dinero necesito demostrar?",
-        "answer": "Como mínimo, necesitas demostrar 615 euros por mes de estadía, o su equivalente anual. Para un año completo, esto representa aproximadamente 7.380 euros. Puedes combinar varias fuentes: cuenta propia, sponsor familiar, becas, contratos de trabajo futuro, etc.",
+        "answer": "Como mínimo, necesitas demostrar 877,50 euros por mes de estadía (monto vigente desde el 1 de agosto de 2026), o su equivalente anual. Para un año completo, esto representa 10.530 euros. Puedes combinar varias fuentes: cuenta propia, sponsor familiar, becas, contratos de trabajo futuro, etc.",
         "category": [
           "Estudios",
           "Trámites"
@@ -2822,10 +2822,10 @@
     },
     "salarie": {
       "badge": "Visa Salarié",
-      "title": "Permanente (CDI/CDD)",
+      "title": "Permanente (CDI)",
       "step1": {
         "title": "Definición y Alcance",
-        "description": "Es un permiso de residencia y trabajo destinado a personas contratadas mediante un <strong>CDI</strong> (indefinido) o <strong>CDD de larga duración</strong>.",
+        "description": "Es un permiso de residencia y trabajo destinado a personas contratadas mediante un <strong>CDI</strong> (indefinido). Con un <strong>CDD</strong> (plazo fijo) corresponde el permiso <strong>travailleur temporaire</strong>.",
         "highlight": "<strong>Valor principal:</strong> Estabilidad, claridad jurídica y proyección a largo plazo (residencia)."
       },
       "step2": {
@@ -2887,7 +2887,7 @@
         "title": "Validación y Costo",
         "lessThan3": "<strong>Menos de 3 meses:</strong> NO se valida. Sin trámites extra.",
         "3to6": "<strong>3 a 6 meses:</strong> Validación obligatoria + <em>Carte de Séjour Saisonnier</em>.",
-        "cost": "Costo de emisión: <strong>0€</strong> (Gratuito)."
+        "cost": "Costo de la tarjeta de residencia: <strong>150€</strong> la primera y <strong>100€</strong> la renovación."
       }
     },
     "professionalSupport": {
@@ -2910,7 +2910,7 @@
       "salarie": {
         "title": "Visa Salarié",
         "items": [
-          "Para CDI o CDD Largo.",
+          "Para contratos CDI (con un CDD: travailleur temporaire).",
           "Permite residencia a largo plazo.",
           "Publicación de 21 días obligatoria si no es \"en tension\".",
           "Tiene tasas consulares estándar."
@@ -2921,7 +2921,7 @@
         "items": [
           "Contratos de 3 a 6 meses.",
           "Generalmente NO requiere publicación de 21 días.",
-          "<strong>Costo 0€</strong> (Gratuita).",
+          "Tarjeta de residencia: <strong>150€</strong> la primera, <strong>100€</strong> la renovación.",
           "Limitada a 6 meses por año."
         ]
       }
@@ -3606,7 +3606,7 @@
           },
           {
             "name": "Preparar documentación económica",
-            "text": "Demuestra recursos de al menos 615€ por mes (7.380€ anuales) mediante extractos bancarios o sponsor."
+            "text": "Demuestra recursos de al menos 877,50€ por mes (10.530€ anuales) mediante extractos bancarios o sponsor."
           },
           {
             "name": "Solicitar visa en consulado",

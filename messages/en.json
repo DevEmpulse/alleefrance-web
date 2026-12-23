@@ -94,7 +94,7 @@
       "visa-salarie": {
         "title": "Salarié Visa",
         "description": "Complete management for your work visa and file preparation.",
-        "alt": "Salarié Visa France Service - CDI and CDD work contract for foreigners"
+        "alt": "Salarié Visa France Service - CDI work contract for foreigners"
       },
       "working-holiday": {
         "title": "Working Holiday",
@@ -931,13 +931,13 @@
         "Updated academic CV + study project",
         "Travel medical insurance (later you will activate the sécurité sociale)",
         "Proof of accommodation for at least 3 months",
-        "Financial means: 7,380 € per year as a reference"
+        "Financial means: 10,530 € per year as a reference (877.50 € per month)"
       ],
       "fundingTitle": "Accepted financing options",
       "funding": [
         {
           "label": "Own account",
-          "note": "Bank statements with balance ≥ 615 € per month of stay"
+          "note": "Bank statements with balance ≥ 877.50 € per month of stay"
         },
         {
           "label": "Family sponsor",
@@ -1308,7 +1308,7 @@
       },
       "section1": {
         "title": "What does the saisonnier / Salarié visa cover?",
-        "p1": "The Saisonnier and Salarié visas are the official permits that authorize non-European citizens to work legally in France with a prior job offer. The French employer initiates the file and requests the work authorization from the DREETS via the ANEF platform (for 3 to 6 months per year under Saisonnier, or CDD/CDI contracts under Salarié).",
+        "p1": "The Saisonnier and Salarié visas are the official permits that authorize non-European citizens to work legally in France with a prior job offer. The French employer initiates the file and requests the work authorization from the DREETS via the ANEF platform (for 3 to 6 months per year under Saisonnier, or a CDI contract under Salarié; a CDD falls under the travailleur temporaire permit).",
         "p2": "You don't need to demonstrate perfect French, but you do need to understand basic tasks. Having related experience, short courses or job references helps Human Resources trust your profile and speed up the process."
       },
       "reqsTitle": "Essential requirements",
@@ -1464,7 +1464,7 @@
         {
           "name": "Salarié (Employee)",
           "icon": "💼",
-          "description": "For people working under a CDI or long-term CDD contract. Renewable annually and opens the path to long-term residency (10 years) after 5 continuous years in France.",
+          "description": "For people working under a CDI contract. A CDD falls under the \"travailleur temporaire\" card. The salarié card is renewable annually and opens the path to long-term residency (10 years) after 5 continuous years in France.",
           "duration": "1 year, renewable",
           "canWork": true
         },
@@ -2544,7 +2544,7 @@
       },
       {
         "question": "How much money do I need to demonstrate?",
-        "answer": "As a minimum, you need to demonstrate 615 euros per month of stay, or its annual equivalent. For a full year, this represents approximately 7,380 euros. You can combine several sources: own account, family sponsor, scholarships, future work contracts, etc.",
+        "answer": "As a minimum, you need to demonstrate 877.50 euros per month of stay (amount in force since August 1, 2026), or its annual equivalent. For a full year, this represents 10,530 euros. You can combine several sources: own account, family sponsor, scholarships, future work contracts, etc.",
         "category": [
           "Estudios",
           "Trámites"
@@ -2822,10 +2822,10 @@
     },
     "salarie": {
       "badge": "Visa Salarié",
-      "title": "Permanent (CDI/CDD)",
+      "title": "Permanent (CDI)",
       "step1": {
         "title": "Definition and Scope",
-        "description": "It is a residence and work permit intended for people hired under a <strong>CDI</strong> (permanent) or <strong>long-term CDD</strong>.",
+        "description": "It is a residence and work permit intended for people hired under a <strong>CDI</strong> (permanent). A <strong>CDD</strong> (fixed-term) falls under the <strong>travailleur temporaire</strong> permit.",
         "highlight": "<strong>Main value:</strong> Stability, legal clarity, and long-term projection (residency)."
       },
       "step2": {
@@ -2887,7 +2887,7 @@
         "title": "Validation and Cost",
         "lessThan3": "<strong>Less than 3 months:</strong> NOT validated. No extra procedures.",
         "3to6": "<strong>3 to 6 months:</strong> Mandatory validation + <em>Carte de Séjour Saisonnier</em>.",
-        "cost": "Issuance cost: <strong>0€</strong> (Free)."
+        "cost": "Residence card cost: <strong>150€</strong> for the first card and <strong>100€</strong> for renewal."
       }
     },
     "professionalSupport": {
@@ -2910,7 +2910,7 @@
       "salarie": {
         "title": "Visa Salarié",
         "items": [
-          "For CDI or CDD Long.",
+          "For CDI contracts (with a CDD: travailleur temporaire).",
           "Allows long-term residency.",
           "Mandatory 21-day publication if not in shortage.",
           "Has standard consular fees."
@@ -2921,7 +2921,7 @@
         "items": [
           "Contracts of 3 to 6 months.",
           "Generally does NOT require 21-day publication.",
-          "<strong>0€ Cost</strong> (Free).",
+          "Residence card: <strong>150€</strong> for the first, <strong>100€</strong> for renewal.",
           "Limited to 6 months per year."
         ]
       }
@@ -3606,7 +3606,7 @@
           },
           {
             "name": "Prepare proof of funds",
-            "text": "Show resources of at least €615 per month (€7,380 per year) through bank statements or a sponsor."
+            "text": "Show resources of at least €877.50 per month (€10,530 per year) through bank statements or a sponsor."
           },
           {
             "name": "Apply for the visa at the consulate",
