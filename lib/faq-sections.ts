@@ -15,6 +15,7 @@ export const WORK_VISAS_FAQ_SECTION: FAQSectionConfig = {
     "Seguros",
     "Errores Frecuentes",
   ],
+  defaultCategory: "Saisonnier: General",
 };
 
 export const STUDENT_VISA_FAQ_SECTION: FAQSectionConfig = {
@@ -35,6 +36,7 @@ export const WORKING_HOLIDAY_FAQ_SECTION: FAQSectionConfig = {
     "Seguros",
     "Trabajo",
   ],
+  defaultCategory: "WH: General",
 };
 
 /** `countryName` is the Spanish name stored in the country config, e.g. "Argentina". */

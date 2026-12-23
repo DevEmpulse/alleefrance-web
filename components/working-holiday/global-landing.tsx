@@ -363,6 +363,7 @@ export function WorkingHolidayGlobalLanding() {
           title={t("faqSection.title")}
           description={t("faqSection.description")}
           allowedCategories={workingHolidayFaqCategories}
+          defaultCategory={WORKING_HOLIDAY_FAQ_SECTION.defaultCategory}
           data={workingHolidayFaqs}
         />
 

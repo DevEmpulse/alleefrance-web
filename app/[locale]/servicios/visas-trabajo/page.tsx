@@ -755,6 +755,7 @@ export default function VisasTrabajoPage() {
         title={tFaq("workTitle")}
         description={tFaq("workDesc")}
         allowedCategories={WORK_VISAS_FAQ_SECTION.allowedCategories}
+        defaultCategory={WORK_VISAS_FAQ_SECTION.defaultCategory}
         data={workVisaFaqs}
       />
 
