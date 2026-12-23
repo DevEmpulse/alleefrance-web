@@ -94,7 +94,7 @@
       "visa-salarie": {
         "title": "Visa Salarié",
         "description": "Gestion complète pour votre visa de travail et préparation du dossier.",
-        "alt": "Service Visa Salarié France - Contrat de travail CDI et CDD pour étrangers"
+        "alt": "Service Visa Salarié France - Contrat de travail CDI pour étrangers"
       },
       "working-holiday": {
         "title": "Permis Vacances Travail",
@@ -931,13 +931,13 @@
         "CV académique mis à jour + projet d'études",
         "Assurance médicale de voyage (vous activerez ensuite la sécurité sociale)",
         "Justificatif de domicile d'au moins 3 mois",
-        "Moyens financiers : 7 380 € par an à titre de référence"
+        "Moyens financiers : 10 530 € par an à titre de référence (877,50 € par mois)"
       ],
       "fundingTitle": "Options de financement acceptées",
       "funding": [
         {
           "label": "Compte personnel",
-          "note": "Relevés bancaires avec solde ≥ 615 € par mois de séjour"
+          "note": "Relevés bancaires avec solde ≥ 877,50 € par mois de séjour"
         },
         {
           "label": "Sponsor familial",
@@ -1308,7 +1308,7 @@
       },
       "section1": {
         "title": "Que couvre le visa saisonnier / Salarié ?",
-        "p1": "Le visa Saisonnier et le visa Salarié sont les titres officiels qui autorisent les ressortissants non européens à travailler légalement en France avec un contrat de travail préalable. L’employeur français initie le dossier et demande l’autorisation de travail auprès de la DREETS via la plateforme ANEF (de 3 à 6 mois par an pour le Saisonnier, ou contrat CDD/CDI pour le Salarié).",
+        "p1": "Le visa Saisonnier et le visa Salarié sont les titres officiels qui autorisent les ressortissants non européens à travailler légalement en France avec un contrat de travail préalable. L’employeur français initie le dossier et demande l’autorisation de travail auprès de la DREETS via la plateforme ANEF (de 3 à 6 mois par an pour le Saisonnier, ou contrat CDI pour le Salarié ; un CDD relève du titre travailleur temporaire).",
         "p2": "Vous n'avez pas besoin de démontrer un français parfait, mais de comprendre les tâches de base. Avoir une expérience connexe, des formations courtes ou des références professionnelles aide les Ressources Humaines à faire confiance à votre profil et accélère la procédure."
       },
       "reqsTitle": "Exigences essentielles",
@@ -1464,7 +1464,7 @@
         {
           "name": "Salarié",
           "icon": "💼",
-          "description": "Pour les personnes travaillant sous contrat CDI ou CDD de longue durée. Renouvelable annuellement et ouvre la voie à la résidence de longue durée (10 ans) après 5 années consécutives en France.",
+          "description": "Pour les personnes travaillant sous contrat CDI. Un CDD relève de la carte « travailleur temporaire ». La carte salarié est renouvelable annuellement et ouvre la voie à la résidence de longue durée (10 ans) après 5 années consécutives en France.",
           "duration": "1 an, renouvelable",
           "canWork": true
         },
@@ -2544,7 +2544,7 @@
       },
       {
         "question": "De combien d'argent dois-je justifier ?",
-        "answer": "Au minimum, vous devez justifier de 615 euros par mois de séjour, ou son équivalent annuel. Pour une année complète, cela représente environ 7 380 euros. Vous pouvez combiner plusieurs sources : compte personnel, garant familial, bourses, futurs contrats de travail, etc.",
+        "answer": "Au minimum, vous devez justifier de 877,50 euros par mois de séjour (montant en vigueur depuis le 1er août 2026), ou son équivalent annuel. Pour une année complète, cela représente 10 530 euros. Vous pouvez combiner plusieurs sources : compte personnel, garant familial, bourses, futurs contrats de travail, etc.",
         "category": [
           "Estudios",
           "Trámites"
@@ -2822,10 +2822,10 @@
     },
     "salarie": {
       "badge": "Visa Salarié",
-      "title": "Permanent (CDI/CDD)",
+      "title": "Permanent (CDI)",
       "step1": {
         "title": "Définition et Portée",
-        "description": "C'est un titre de séjour et de travail destiné aux personnes embauchées sous <strong>CDI</strong> (indéterminé) ou <strong>CDD de longue durée</strong>.",
+        "description": "C'est un titre de séjour et de travail destiné aux personnes embauchées sous <strong>CDI</strong> (indéterminé). Un <strong>CDD</strong> (durée déterminée) relève du titre <strong>travailleur temporaire</strong>.",
         "highlight": "<strong>Valeur principale :</strong> Stabilité, clarté juridique et projection à long terme (résidence)."
       },
       "step2": {
@@ -2887,7 +2887,7 @@
         "title": "Validation et Coût",
         "lessThan3": "Moins de 3 mois : NON validé. Aucune démarche supplémentaire.",
         "3to6": "3 à 6 mois : Validation obligatoire + Carte de Séjour Saisonnier.",
-        "cost": "Coût de délivrance : 0€ (Gratuit)."
+        "cost": "Coût de la carte de séjour : 150€ pour la première et 100€ pour le renouvellement."
       }
     },
     "professionalSupport": {
@@ -2910,7 +2910,7 @@
       "salarie": {
         "title": "Visa Salarié",
         "items": [
-          "Pour CDI ou CDD Long.",
+          "Pour les contrats CDI (avec un CDD : travailleur temporaire).",
           "Permet la résidence à long terme.",
           "Publication obligatoire de 21 jours si pas en tension.",
           "Frais consulaires standards applicables."
@@ -2921,7 +2921,7 @@
         "items": [
           "Contrats de 3 à 6 mois.",
           "Ne nécessite généralement PAS de publication de 21 jours.",
-          "Coût 0€ (Gratuit).",
+          "Carte de séjour : 150€ pour la première, 100€ pour le renouvellement.",
           "Limité à 6 mois par an."
         ]
       }
@@ -3606,7 +3606,7 @@
           },
           {
             "name": "Préparer les justificatifs financiers",
-            "text": "Justifiez de ressources d'au moins 615 € par mois (7 380 € par an) avec des relevés bancaires ou un garant."
+            "text": "Justifiez de ressources d'au moins 877,50 € par mois (10 530 € par an) avec des relevés bancaires ou un garant."
           },
           {
             "name": "Demander le visa au consulat",

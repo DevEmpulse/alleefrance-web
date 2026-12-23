@@ -608,7 +608,7 @@ export const ALL_FAQS: FAQItem[] = [
   {
     question: "¿Cuánto dinero necesito demostrar?",
     answer:
-      "Como mínimo, necesitas demostrar 615 euros por mes de estadía, o su equivalente anual. Para un año completo, esto representa aproximadamente 7.380 euros. Puedes combinar varias fuentes: cuenta propia, sponsor familiar, becas, contratos de trabajo futuro, etc.",
+      "Como mínimo, necesitas demostrar 877,50 euros por mes de estadía (monto vigente desde el 1 de agosto de 2026), o su equivalente anual. Para un año completo, esto representa 10.530 euros. Puedes combinar varias fuentes: cuenta propia, sponsor familiar, becas, contratos de trabajo futuro, etc.",
     category: ["Estudios", "Trámites"],
   },
   {

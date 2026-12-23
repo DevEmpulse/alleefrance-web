@@ -82,12 +82,8 @@ export function FAQSection({
   );
 
   useEffect(() => {
-    if (defaultCategory && categories.includes(defaultCategory)) {
-      setActiveCategory(defaultCategory);
-      return;
-    }
     if (!activeCategory || !categories.includes(activeCategory)) {
-      setActiveCategory(categories[0] ?? "");
+      setActiveCategory(getInitialFaqCategory(categories, defaultCategory));
     }
   }, [activeCategory, categories, defaultCategory]);
 
