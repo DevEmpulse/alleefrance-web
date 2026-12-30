@@ -1,5 +1,5 @@
-# Cloudflare equivalent of the redirects in .htaccess.
-# HTTPS and www -> apex cannot be expressed here: they are zone settings in the Cloudflare dashboard.
+# Old paths without a language prefix.
+# HTTPS (Always Use HTTPS) and www -> apex (redirect rule) are configured in the Cloudflare dashboard.
 / /es/ 301
 /servicios /es/servicios/ 301
 /blog /es/blog/ 301

@@ -1,9 +1,4 @@
-# Cloudflare equivalent of the cache rules in .htaccess.
 # HTML keeps Cloudflare's default (max-age=0, must-revalidate), so new versions show immediately.
-
-# File names carry a content hash
-/_next/static/*
-  Cache-Control: public, max-age=31536000, immutable
 
 # Images: 30 days
 /*.webp
@@ -17,6 +12,7 @@
 /*.ico
   Cache-Control: public, max-age=2592000
 
-# Keep the test URL out of search results
-https://:project.:subdomain.workers.dev/*
-  X-Robots-Tag: noindex
+# File names carry a content hash. The "!" drops any image rule that also matched.
+/_next/static/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
