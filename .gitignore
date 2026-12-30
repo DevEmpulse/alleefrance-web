@@ -35,3 +35,6 @@ next-env.d.ts
 /.agents/
 .skill-registry.cache.json
 skill-registry.md
+
+# wrangler
+/.wrangler/
