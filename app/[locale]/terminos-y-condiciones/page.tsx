@@ -149,10 +149,10 @@ export default async function TerminosYCondicionesPage({ params }: { params: Pro
                 <p className="leading-relaxed">
                   {t("sections.10.p1")}
                   <a
-                    href="mailto:contacto@alleefrance.com"
+                    href="mailto:allefrancelyon@gmail.com"
                     className="font-semibold text-[#002654] underline-offset-4 hover:underline"
                   >
-                    contacto@alleefrance.com
+                    allefrancelyon@gmail.com
                   </a>
                   .
                 </p>
