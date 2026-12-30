@@ -55,7 +55,7 @@ export function Navbar() {
       }`}
     >
       <div className="container mx-auto px-2">
-        <div className="flex items-center justify-between gap-4 xl:gap-6 min-h-14 lg:min-h-16 py-2">
+        <div className="flex items-center justify-between gap-4 2xl:gap-6 min-h-14 lg:min-h-16 py-2">
           {/* Logo */}
           <div className="flex lg:flex-1 lg:min-w-max justify-start">
             <Link href={localizedHomeHref} className="inline-flex shrink-0 items-center gap-3 group transition-transform duration-300 hover:scale-105">
@@ -101,7 +101,7 @@ export function Navbar() {
           {/* Desktop Navigation */}
           <div className="hidden lg:flex justify-center">
             {/* "Nosotros" (navLinks) stays in the mobile menu only, so the desktop bar fits the logo name and the booking button. */}
-            <div className="flex items-center gap-2.5 xl:gap-4 text-sm xl:text-base">
+            <div className="flex items-center gap-2.5 xl:gap-3 2xl:gap-4 text-sm xl:text-[15px] 2xl:text-base">
               <Link
                 href={`${localizedHomeHref}/servicios/`}
                 className={`relative cursor-pointer whitespace-nowrap font-medium transition-all duration-300 group/link ${
@@ -191,7 +191,7 @@ export function Navbar() {
               variant="outline"
               // Hover inverts the colors (filled background, contrasting icon) instead of the outline
               // variant's light accent, which left a white icon on a white button.
-              className={`h-10 rounded-full px-3 ${locale === "fr" ? "2xl:px-4" : "min-[1440px]:px-4"} font-bold bg-transparent border-2 transition-all duration-300 hover:scale-105 active:scale-95 group ${
+              className={`h-10 rounded-full px-3 ${locale === "fr" ? "2xl:px-4" : "xl:px-4"} font-bold bg-transparent border-2 transition-all duration-300 hover:scale-105 active:scale-95 group ${
                 isScrolled
                   ? "border-[#002654] text-[#002654] hover:bg-[#002654] hover:text-white"
                   : "border-white text-white hover:bg-white hover:text-[#002654]"
@@ -205,11 +205,12 @@ export function Navbar() {
                 title={t("quoteInsurance")}
                 className="flex items-center gap-2"
               >
-                {/* Icon only until the bar has room for the label: 1440px in es/en, 1536px in fr,
-                    whose nav and booking labels are longer (measured in the browser). */}
+                {/* Icon only until the bar has room for the label: 1280px in es/en, 1536px in fr,
+                    whose nav and booking labels are longer (measured in the browser). The container
+                    keeps one width from 1280 to 1535px, so the nav stays compact until 2xl. */}
                 <HiShieldCheck className="w-5 h-5 shrink-0 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
                 <span
-                  className={`hidden whitespace-nowrap ${locale === "fr" ? "2xl:inline" : "min-[1440px]:inline"}`}
+                  className={`hidden whitespace-nowrap ${locale === "fr" ? "2xl:inline" : "xl:inline"}`}
                 >
                   {t("quoteInsurance")}
                 </span>
