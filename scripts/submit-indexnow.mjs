@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Submits all URLs in out/sitemap.xml to IndexNow (Bing, ChatGPT Search, etc.).
- * Runs after rsync deploy in GitHub Actions so the key file and pages are already live.
+ * Runs after the deploy in GitHub Actions so the key file and pages are already live.
  */
 import fs from "node:fs";
 import path from "node:path";
