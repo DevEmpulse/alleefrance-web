@@ -1,3 +1,12 @@
+# Security headers for every page and file.
+# HSTS has no "preload" on purpose: it is hard to revert.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
 # HTML keeps Cloudflare's default (max-age=0, must-revalidate), so new versions show immediately.
 
 # Images: 30 days
