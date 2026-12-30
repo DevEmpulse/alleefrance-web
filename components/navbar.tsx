@@ -142,7 +142,15 @@ export function Navbar() {
                     : "text-white hover:text-blue-300"
                 }`}
               >
-                {otherLinks[1].label}
+                {locale === "fr" ? (
+                  <>
+                    {/* The full French name leaves no room for the insurance label below 2xl. */}
+                    <span className="2xl:hidden">{t("workingHolidayShort")}</span>
+                    <span className="hidden 2xl:inline">{otherLinks[1].label}</span>
+                  </>
+                ) : (
+                  otherLinks[1].label
+                )}
                 <span
                   className={`absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 group-hover/link:w-full ${
                     isScrolled ? "bg-[#2563EB]" : "bg-blue-300"
@@ -191,7 +199,7 @@ export function Navbar() {
               variant="outline"
               // Hover inverts the colors (filled background, contrasting icon) instead of the outline
               // variant's light accent, which left a white icon on a white button.
-              className={`h-10 rounded-full px-3 ${locale === "fr" ? "2xl:px-4" : "xl:px-4"} font-bold bg-transparent border-2 transition-all duration-300 hover:scale-105 active:scale-95 group ${
+              className={`h-10 rounded-full px-3 xl:px-4 font-bold bg-transparent border-2 transition-all duration-300 hover:scale-105 active:scale-95 group ${
                 isScrolled
                   ? "border-[#002654] text-[#002654] hover:bg-[#002654] hover:text-white"
                   : "border-white text-white hover:bg-white hover:text-[#002654]"
@@ -205,12 +213,11 @@ export function Navbar() {
                 title={t("quoteInsurance")}
                 className="flex items-center gap-2"
               >
-                {/* Icon only until the bar has room for the label: 1280px in es/en, 1536px in fr,
-                    whose nav and booking labels are longer (measured in the browser). The container
-                    keeps one width from 1280 to 1535px, so the nav stays compact until 2xl. */}
+                {/* Icon only until the bar has room for the label at 1280px (measured in the browser).
+                    The container keeps one width from 1280 to 1535px, so the nav stays compact until 2xl. */}
                 <HiShieldCheck className="w-5 h-5 shrink-0 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
                 <span
-                  className={`hidden whitespace-nowrap ${locale === "fr" ? "2xl:inline" : "xl:inline"}`}
+                  className="hidden whitespace-nowrap xl:inline"
                 >
                   {t("quoteInsurance")}
                 </span>
