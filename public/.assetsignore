@@ -1,0 +1,3 @@
+# Files in out/ that Cloudflare must not publish
+.htaccess
+.DS_Store

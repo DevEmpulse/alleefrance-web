@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -25,14 +25,9 @@ const getFormSchema = (t: any) => z.object({
     .string()
     .min(2, t("validation.name")),
   email: z.string().email(t("validation.email")),
-  country: z.string({
-    required_error: t("validation.country"),
-  }),
-  consultationType: z.string({
-    required_error: t("validation.consultation"),
-  }),
+  country: z.string().min(1, t("validation.country")),
+  consultationType: z.string().min(1, t("validation.consultation")),
   message: z.string().min(10, t("validation.message")),
-  honeypot: z.string().optional(),
 });
 
 type ContactFormValues = {
@@ -41,15 +36,7 @@ type ContactFormValues = {
   country: string;
   consultationType: string;
   message: string;
-  honeypot?: string;
 };
-
-type SubmissionState = {
-  type: "idle" | "success" | "error";
-  message: string;
-};
-
-const defaultSubmissionState: SubmissionState = { type: "idle", message: "" };
 
 const fieldBorderStyles: CSSProperties = {
   borderColor: "rgba(0, 38, 84, 0.2)",
@@ -138,16 +125,11 @@ function ContactIntro() {
 
 function ContactForm() {
   const t = useTranslations("Contact");
-  const [submissionState, setSubmissionState] = useState<SubmissionState>(
-    defaultSubmissionState
-  );
-  const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
   const {
     register,
     handleSubmit,
-    reset,
     control,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<ContactFormValues>({
     resolver: zodResolver(getFormSchema(t)),
     defaultValues: {
@@ -156,7 +138,6 @@ function ContactForm() {
       country: "",
       consultationType: "",
       message: "",
-      honeypot: "",
     },
   });
 
@@ -166,64 +147,26 @@ function ContactForm() {
   const consultationTypeError = errors.consultationType?.message;
   const messageError = errors.message?.message;
 
-  const resetWithFeedback = (state: SubmissionState) => {
-    setSubmissionState(state);
-    reset();
-  };
+  // The form sends nothing by itself: it opens WhatsApp with the message ready to send.
+  const onSubmit = (data: ContactFormValues) => {
+    const text = [
+      t("whatsappGreeting"),
+      "",
+      `${t("namePlaceholder")}: ${data.name}`,
+      `${t("emailPlaceholder")}: ${data.email}`,
+      `${t("countryPlaceholder")}: ${t(`countries.${countryKeys[data.country]}`)}`,
+      `${t("whatsappConsultation")}: ${t(`consultationTypes.${consultationKeys[data.consultationType]}`)}`,
+      "",
+      data.message,
+    ].join("\n");
+    const url = buildWhatsAppLink(text);
 
-  const onSubmit = async (data: ContactFormValues) => {
-    setSubmissionState(defaultSubmissionState);
-
-    if (data.honeypot && data.honeypot.trim().length > 0) {
-      resetWithFeedback({
-        type: "success",
-        message: t("success"),
-      });
-      return;
-    }
-
-    if (!accessKey) {
-      setSubmissionState({
-        type: "error",
-        message: t("missingKey"),
-      });
-      return;
-    }
-
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: accessKey,
-          name: data.name,
-          email: data.email,
-          country: data.country,
-          consultation_type: data.consultationType,
-          message: data.message,
-          subject: t("subject"),
-          honeypot: data.honeypot ?? "",
-        }),
-      });
-
-      const result = await response.json();
-      if (!response.ok || result.success === false) {
-        throw new Error(result.message ?? "Error desconocido");
-      }
-
-      resetWithFeedback({
-        type: "success",
-        message: t("success"),
-      });
-    } catch (error) {
-      console.error("Contact form error", error);
-      setSubmissionState({
-        type: "error",
-        message: t("error"),
-      });
+    const popup = window.open(url, "_blank");
+    if (popup) {
+      popup.opener = null;
+    } else {
+      // Popup blocked: open WhatsApp in this tab instead.
+      window.location.href = url;
     }
   };
 
@@ -332,25 +275,15 @@ function ContactForm() {
         )}
       </div>
 
-      <input
-        type="text"
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden="true"
-        {...register("honeypot")}
-        style={{ position: "absolute", opacity: 0, zIndex: -1 }}
-      />
-
       <Button
         type="submit"
         className="w-full text-white font-semibold py-6 hover:opacity-90 cursor-pointer"
         style={{ backgroundColor: "#ED2939" }}
-        disabled={isSubmitting}
       >
-        {isSubmitting ? t("submitting") : t("submit")}
+        <SiWhatsapp className="mr-2 h-5 w-5" />
+        {t("submit")}
       </Button>
 
-      <StatusMessage state={submissionState} />
       <SocialButtons />
     </form>
   );
@@ -393,26 +326,6 @@ function SocialButtons() {
         ))}
       </div>
     </div>
-  );
-}
-
-function StatusMessage({ state }: { state: SubmissionState }) {
-  if (state.type === "idle") return null;
-
-  const role = state.type === "error" ? "alert" : "status";
-  const colorStyles =
-    state.type === "success"
-      ? "border-green-200 bg-green-50 text-green-700"
-      : "border-red-200 bg-red-50 text-red-700";
-
-  return (
-    <p
-      className={`rounded-md border px-3 py-2 text-sm ${colorStyles}`}
-      role={role}
-      aria-live="polite"
-    >
-      {state.message}
-    </p>
   );
 }
 

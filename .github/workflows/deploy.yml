@@ -1,4 +1,4 @@
-name: Deploy to Hostinger
+name: Deploy
 
 on:
   push:
@@ -60,7 +60,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: pnpm
 
       - name: Install dependencies
@@ -96,6 +96,15 @@ jobs:
             --exclude='.well-known/' \
             -e "ssh -i ~/.ssh/deploy_key -p $SSH_PORT -o StrictHostKeyChecking=yes -o BatchMode=yes" \
             ./out/ "$SSH_USER@$SSH_HOST:$SSH_TARGET_DIR"
+
+      # Runs in parallel with Hostinger until the domain points to Cloudflare. A Cloudflare failure
+      # must not turn a good production deploy red meanwhile.
+      - name: Deploy to Cloudflare
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm exec wrangler deploy
 
       - name: Notify Bing & ChatGPT Search via IndexNow
         run: node scripts/submit-indexnow.mjs

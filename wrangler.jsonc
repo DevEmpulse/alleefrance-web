@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Static site only: no Worker script, so every request is a free static asset request.
+  "name": "alleefrance-web",
+  "compatibility_date": "2026-12-30",
+  // Test URL while Hostinger still serves alleefrance.com. The custom domain is added at cutover.
+  "workers_dev": true,
+  "assets": {
+    "directory": "./out",
+    // Same URLs as the Next.js export with trailingSlash: true.
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
